@@ -53,6 +53,7 @@ def test_halaman_evaluasi_kosong_dan_pratinjau():
     assert not at.exception
     assert not at.error
     assert len(at.info) >= 1
+    assert len(at.metric) == 4
 
     # Aktifkan pratinjau placeholder jika results.json belum ada
     if at.checkbox:
@@ -60,3 +61,50 @@ def test_halaman_evaluasi_kosong_dan_pratinjau():
         assert not at.exception
         assert len(at.warning) >= 1
         assert len(at.metric) == 4
+
+
+def test_halaman_pencarian_vsm_boolean_dan_kasus_tepi():
+    at = AppTest.from_file(str(ROOT / "halaman" / "pencarian.py"), default_timeout=20)
+    at.run()
+    assert not at.exception
+    assert not at.error
+
+    # Pencarian VSM dengan query bebas
+    at.text_input[0].set_value("normalisasi basis data").run()
+    at.button[0].click().run()
+    assert not at.exception
+    assert not at.error
+    assert len(at.subheader) >= 1
+
+    # Uji istilah tidak dikenal tetap berjalan tanpa crash dengan peringatan
+    at.text_input[0].set_value("python xyztidakada").run()
+    at.button[0].click().run()
+    assert not at.exception
+    assert len(at.warning) >= 1
+
+    # Uji query hanya stopword menampilkan pesan galat tanpa crash
+    at.text_input[0].set_value("yang dan untuk").run()
+    at.button[0].click().run()
+    assert not at.exception
+    assert len(at.error) >= 1
+
+    # Pindah ke metode Boolean dan uji ekspresi valid dan tidak valid
+    at.radio[1].set_value("Boolean").run()
+    at.text_input[0].set_value("python AND data").run()
+    at.button[0].click().run()
+    assert not at.exception
+    assert not at.error
+
+    at.text_input[0].set_value("python AND").run()
+    at.button[0].click().run()
+    assert not at.exception
+    assert len(at.error) >= 1
+
+
+def test_halaman_audit_perhitungan():
+    at = AppTest.from_file(str(ROOT / "halaman" / "audit.py"), default_timeout=20)
+    at.run()
+    assert not at.exception
+    assert not at.error
+    assert len(at.metric) == 4
+    assert len(at.dataframe) == 1

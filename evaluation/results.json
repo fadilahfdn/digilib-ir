@@ -1,0 +1,439 @@
+{
+  "queries": [
+    {
+      "query_id": "Q01",
+      "query_text": "python",
+      "query_type": "satu_kata",
+      "boolean_query": "python",
+      "relevant_count": 20,
+      "vsm": {
+        "p_at_5": 1.0,
+        "p_at_10": 1.0,
+        "r_at_10": 0.5,
+        "ap": 1.0
+      },
+      "boolean": {
+        "set_size": 23,
+        "precision": 0.8696,
+        "recall": 1.0
+      },
+      "errors": {
+        "vsm_fp_top10": [],
+        "vsm_fn": [
+          "DOC002",
+          "DOC005",
+          "DOC006",
+          "DOC008",
+          "DOC009",
+          "DOC010",
+          "DOC014",
+          "DOC017",
+          "DOC018",
+          "DOC067"
+        ],
+        "vsm_unjudged_count": 0,
+        "boolean_fp": [
+          "DOC062",
+          "DOC069",
+          "DOC111"
+        ],
+        "boolean_fn": [],
+        "boolean_unjudged_count": 2,
+        "note": "Buku non-relevan di pool berasal dari sampel acak atau hanya menyebut Python sekilas pada studi kasus."
+      }
+    },
+    {
+      "query_id": "Q02",
+      "query_text": "sql",
+      "query_type": "satu_kata",
+      "boolean_query": "sql",
+      "relevant_count": 10,
+      "vsm": {
+        "p_at_5": 1.0,
+        "p_at_10": 0.9,
+        "r_at_10": 0.9,
+        "ap": 0.9497
+      },
+      "boolean": {
+        "set_size": 12,
+        "precision": 0.8333,
+        "recall": 1.0
+      },
+      "errors": {
+        "vsm_fp_top10": [
+          "DOC037"
+        ],
+        "vsm_fn": [
+          "DOC025"
+        ],
+        "vsm_unjudged_count": 0,
+        "boolean_fp": [
+          "DOC037",
+          "DOC109"
+        ],
+        "boolean_fn": [],
+        "boolean_unjudged_count": 0,
+        "note": "DOC109 menjadi false positive karena menyebut istilah SQL Injection pada bab ancaman keamanan, bukan pembahasan bahasa SQL."
+      }
+    },
+    {
+      "query_id": "Q03",
+      "query_text": "database",
+      "query_type": "satu_kata",
+      "boolean_query": "database",
+      "relevant_count": 11,
+      "vsm": {
+        "p_at_5": 1.0,
+        "p_at_10": 1.0,
+        "r_at_10": 0.9091,
+        "ap": 1.0
+      },
+      "boolean": {
+        "set_size": 11,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "errors": {
+        "vsm_fp_top10": [],
+        "vsm_fn": [
+          "DOC039"
+        ],
+        "vsm_unjudged_count": 0,
+        "boolean_fp": [],
+        "boolean_fn": [],
+        "boolean_unjudged_count": 0,
+        "note": "Kelemahan sinonim lintas bahasa: query 'database' melewatkan buku berbahasa Indonesia yang hanya memakai istilah 'basis data' tanpa kata 'database'."
+      }
+    },
+    {
+      "query_id": "Q04",
+      "query_text": "jaringan komputer",
+      "query_type": "frasa_dua_kata",
+      "boolean_query": "jaringan AND komputer",
+      "relevant_count": 20,
+      "vsm": {
+        "p_at_5": 1.0,
+        "p_at_10": 1.0,
+        "r_at_10": 0.5,
+        "ap": 0.9414
+      },
+      "boolean": {
+        "set_size": 26,
+        "precision": 0.7692,
+        "recall": 1.0
+      },
+      "errors": {
+        "vsm_fp_top10": [],
+        "vsm_fn": [
+          "DOC044",
+          "DOC047",
+          "DOC048",
+          "DOC049",
+          "DOC053",
+          "DOC054",
+          "DOC056",
+          "DOC058",
+          "DOC059",
+          "DOC060"
+        ],
+        "vsm_unjudged_count": 0,
+        "boolean_fp": [
+          "DOC079",
+          "DOC101",
+          "DOC106",
+          "DOC108",
+          "DOC109",
+          "DOC119"
+        ],
+        "boolean_fn": [],
+        "boolean_unjudged_count": 6,
+        "note": "Stemming Sastrawi mengubah 'jaringan' menjadi 'jaring', tetapi karena dokumen dan query memakai stemmer yang sama maka pencocokan tetap konsisten."
+      }
+    },
+    {
+      "query_id": "Q05",
+      "query_text": "machine learning",
+      "query_type": "frasa_dua_kata",
+      "boolean_query": "machine AND learning",
+      "relevant_count": 15,
+      "vsm": {
+        "p_at_5": 1.0,
+        "p_at_10": 0.9,
+        "r_at_10": 0.6,
+        "ap": 0.9064
+      },
+      "boolean": {
+        "set_size": 18,
+        "precision": 0.8333,
+        "recall": 1.0
+      },
+      "errors": {
+        "vsm_fp_top10": [
+          "DOC065"
+        ],
+        "vsm_fn": [
+          "DOC017",
+          "DOC070",
+          "DOC075",
+          "DOC077",
+          "DOC080",
+          "DOC102"
+        ],
+        "vsm_unjudged_count": 0,
+        "boolean_fp": [
+          "DOC003",
+          "DOC076",
+          "DOC107"
+        ],
+        "boolean_fn": [],
+        "boolean_unjudged_count": 0,
+        "note": "Dokumen tentang deep learning atau CNN (DOC065, DOC076, DOC079) serta AI umum muncul pada peringkat atas karena berbagi istilah 'learning' atau menyebut machine learning sebagai pengantar."
+      }
+    },
+    {
+      "query_id": "Q06",
+      "query_text": "keamanan siber",
+      "query_type": "frasa_dua_kata",
+      "boolean_query": "keamanan AND siber",
+      "relevant_count": 13,
+      "vsm": {
+        "p_at_5": 1.0,
+        "p_at_10": 1.0,
+        "r_at_10": 0.7692,
+        "ap": 0.9897
+      },
+      "boolean": {
+        "set_size": 18,
+        "precision": 0.7222,
+        "recall": 1.0
+      },
+      "errors": {
+        "vsm_fp_top10": [],
+        "vsm_fn": [
+          "DOC107",
+          "DOC110",
+          "DOC112"
+        ],
+        "vsm_unjudged_count": 0,
+        "boolean_fp": [
+          "DOC038",
+          "DOC052",
+          "DOC065",
+          "DOC070",
+          "DOC113"
+        ],
+        "boolean_fn": [],
+        "boolean_unjudged_count": 0,
+        "note": "Kelemahan istilah campuran: buku seperti DOC107 memakai istilah bahasa Inggris 'cybersecurity' tanpa frasa 'keamanan siber' sehingga luput dari Boolean maupun skor VSM."
+      }
+    },
+    {
+      "query_id": "Q07",
+      "query_text": "perancangan sistem basis data",
+      "query_type": "topik_spesifik",
+      "boolean_query": "perancangan AND basis AND data",
+      "relevant_count": 10,
+      "vsm": {
+        "p_at_5": 0.8,
+        "p_at_10": 0.8,
+        "r_at_10": 0.8,
+        "ap": 0.8097
+      },
+      "boolean": {
+        "set_size": 11,
+        "precision": 0.8182,
+        "recall": 0.9
+      },
+      "errors": {
+        "vsm_fp_top10": [
+          "DOC021",
+          "DOC026"
+        ],
+        "vsm_fn": [
+          "DOC029",
+          "DOC031"
+        ],
+        "vsm_unjudged_count": 0,
+        "boolean_fp": [
+          "DOC039",
+          "DOC090"
+        ],
+        "boolean_fn": [
+          "DOC029"
+        ],
+        "boolean_unjudged_count": 0,
+        "note": "Pada VSM, istilah umum 'sistem' dan 'data' memberi skor pada buku non-desain (seperti DOC021 atau DOC026), sedangkan Boolean melewatkan buku perancangan yang memakai kata 'desain' tanpa kata 'perancangan'."
+      }
+    },
+    {
+      "query_id": "Q08",
+      "query_text": "pengujian perangkat lunak",
+      "query_type": "topik_spesifik",
+      "boolean_query": "pengujian AND perangkat AND lunak",
+      "relevant_count": 6,
+      "vsm": {
+        "p_at_5": 0.6,
+        "p_at_10": 0.5,
+        "r_at_10": 0.8333,
+        "ap": 0.7066
+      },
+      "boolean": {
+        "set_size": 9,
+        "precision": 0.5556,
+        "recall": 0.8333
+      },
+      "errors": {
+        "vsm_fp_top10": [
+          "DOC083",
+          "DOC081",
+          "DOC082",
+          "DOC085",
+          "DOC095"
+        ],
+        "vsm_fn": [
+          "DOC088"
+        ],
+        "vsm_unjudged_count": 0,
+        "boolean_fp": [
+          "DOC020",
+          "DOC039",
+          "DOC087",
+          "DOC110"
+        ],
+        "boolean_fn": [
+          "DOC088"
+        ],
+        "boolean_unjudged_count": 0,
+        "note": "Kelemahan sinonim: DOC092 (Blackbox Testing) memakai istilah 'testing' tanpa kata 'pengujian' sehingga luput dari Boolean AND, sedangkan buku RPL umum masuk Top-10 VSM karena kecocokan istilah 'perangkat lunak'."
+      }
+    },
+    {
+      "query_id": "Q09",
+      "query_text": "keamanan jaringan komputer",
+      "query_type": "topik_spesifik",
+      "boolean_query": "keamanan AND jaringan",
+      "relevant_count": 14,
+      "vsm": {
+        "p_at_5": 0.6,
+        "p_at_10": 0.6,
+        "r_at_10": 0.4286,
+        "ap": 0.7042
+      },
+      "boolean": {
+        "set_size": 19,
+        "precision": 0.6842,
+        "recall": 0.9286
+      },
+      "errors": {
+        "vsm_fp_top10": [
+          "DOC041",
+          "DOC046",
+          "DOC042",
+          "DOC051"
+        ],
+        "vsm_fn": [
+          "DOC050",
+          "DOC058",
+          "DOC059",
+          "DOC060",
+          "DOC102",
+          "DOC108",
+          "DOC109",
+          "DOC119"
+        ],
+        "vsm_unjudged_count": 0,
+        "boolean_fp": [
+          "DOC040",
+          "DOC047",
+          "DOC051",
+          "DOC052",
+          "DOC077",
+          "DOC116"
+        ],
+        "boolean_fn": [
+          "DOC050"
+        ],
+        "boolean_unjudged_count": 0,
+        "note": "VSM memberi peringkat tinggi pada dokumen yang memuat 'keamanan' dan 'jaringan' secara terpisah, sedangkan Boolean mengambil DOC110 yang menyebut jaringan secara umum."
+      }
+    },
+    {
+      "query_id": "Q10",
+      "query_text": "algoritma pemrograman struktur data",
+      "query_type": "topik_spesifik",
+      "boolean_query": "algoritma AND pemrograman",
+      "relevant_count": 7,
+      "vsm": {
+        "p_at_5": 0.8,
+        "p_at_10": 0.6,
+        "r_at_10": 0.8571,
+        "ap": 0.8685
+      },
+      "boolean": {
+        "set_size": 5,
+        "precision": 0.8,
+        "recall": 0.5714
+      },
+      "errors": {
+        "vsm_fp_top10": [
+          "DOC017",
+          "DOC029",
+          "DOC030",
+          "DOC064"
+        ],
+        "vsm_fn": [
+          "DOC010"
+        ],
+        "vsm_unjudged_count": 0,
+        "boolean_fp": [
+          "DOC017"
+        ],
+        "boolean_fn": [
+          "DOC001",
+          "DOC008",
+          "DOC009"
+        ],
+        "boolean_unjudged_count": 0,
+        "note": "Istilah 'data' pada query sangat umum di koleksi sehingga buku Basis Data ikut memperoleh skor VSM, namun tie-breaking dan bobot istilah 'algoritma' serta 'pemrograman' tetap menaikkan buku pemrograman di posisi teratas."
+      }
+    }
+  ],
+  "summary": {
+    "map": 0.8876,
+    "mean_p5": 0.88,
+    "mean_p10": 0.83,
+    "mean_r10": 0.7097,
+    "qualitative_summary": "VSM unggul pada penelusuran eksploratif dan topik majemuk karena mengurutkan dokumen berdasarkan bobot TF-IDF serta kecocokan parsial, sehingga buku yang paling padat membahas topik berada di Top-5/Top-10. Sebaliknya, Boolean Retrieval memberikan himpunan pasti yang lebih tepat saat pengguna ingin memfilter syarat wajib secara ketat (misalnya 'jaringan AND komputer'), namun sangat rentan terhadap perbedaan sinonim (seperti 'database' vs 'basis data' dan 'pengujian' vs 'testing') serta tidak membedakan relevansi antar dokumen."
+  },
+  "qualitative_summary": "VSM unggul pada penelusuran eksploratif dan topik majemuk karena mengurutkan dokumen berdasarkan bobot TF-IDF serta kecocokan parsial, sehingga buku yang paling padat membahas topik berada di Top-5/Top-10. Sebaliknya, Boolean Retrieval memberikan himpunan pasti yang lebih tepat saat pengguna ingin memfilter syarat wajib secara ketat (misalnya 'jaringan AND komputer'), namun sangat rentan terhadap perbedaan sinonim (seperti 'database' vs 'basis data' dan 'pengujian' vs 'testing') serta tidak membedakan relevansi antar dokumen.",
+  "variations": [
+    {
+      "name": "V0",
+      "description": "Pipeline penuh (normalisasi istilah + stopword + stemming)",
+      "map": 0.8876,
+      "mean_p5": 0.88,
+      "mean_p10": 0.83
+    },
+    {
+      "name": "V1",
+      "description": "Tanpa stemming",
+      "map": 0.8901,
+      "mean_p5": 0.9,
+      "mean_p10": 0.84
+    },
+    {
+      "name": "V2",
+      "description": "Tanpa stopword removal",
+      "map": 0.8831,
+      "mean_p5": 0.92,
+      "mean_p10": 0.85
+    },
+    {
+      "name": "V3",
+      "description": "Tanpa normalisasi istilah teknis",
+      "map": 0.8876,
+      "mean_p5": 0.88,
+      "mean_p10": 0.83
+    }
+  ]
+}
