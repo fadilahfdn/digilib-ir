@@ -215,22 +215,19 @@ def _render_kartu_hasil(dok, doc_id, header_html, istilah_sorot, relevan_set):
         f'<div style="font-size:0.93rem;line-height:1.55;color:#1A202C;">{cuplikan}</div>',
         '</div>',
     ])
-    st.markdown(kartu_html, unsafe_allow_html=True)
+    st.html(kartu_html)
 
 
-st.markdown(
-    "".join([
-        "<style>",
-        ".digilib-card{background-color:#FFFFFF;border:1px solid #E2E4DE;border-radius:6px;padding:16px 18px;margin-bottom:12px;}",
-        ".digilib-title{font-family:Georgia,serif;font-size:1.08rem;font-weight:700;color:#1A202C;margin:4px 0 6px 0;}",
-        ".digilib-meta{font-size:0.86rem;color:#5E6A75;margin-bottom:8px;}",
-        ".digilib-mono{font-family:Consolas,monospace;font-size:0.85rem;}",
-        ".digilib-score{font-family:Consolas,monospace;font-size:0.84rem;font-weight:600;color:#B45309;}",
-        ".digilib-badge-rel{display:inline-block;font-size:0.78rem;font-weight:600;padding:2px 8px;border-radius:4px;background-color:#DCFCE7;color:#166534;margin-left:8px;}",
-        ".digilib-badge-nonrel{display:inline-block;font-size:0.78rem;font-weight:600;padding:2px 8px;border-radius:4px;background-color:#F3F4F6;color:#5E6A75;margin-left:8px;}",
-        "</style>",
-    ]),
-    unsafe_allow_html=True,
+st.html(
+    "<style>"
+    ".digilib-card{background-color:#FFFFFF;border:1px solid #E2E4DE;border-radius:6px;padding:16px 18px;margin-bottom:12px;}"
+    ".digilib-title{font-family:Georgia,serif;font-size:1.08rem;font-weight:700;color:#1A202C;margin:4px 0 6px 0;}"
+    ".digilib-meta{font-size:0.86rem;color:#5E6A75;margin-bottom:8px;}"
+    ".digilib-mono{font-family:Consolas,monospace;font-size:0.85rem;}"
+    ".digilib-score{font-family:Consolas,monospace;font-size:0.84rem;font-weight:600;color:#B45309;}"
+    ".digilib-badge-rel{display:inline-block;font-size:0.78rem;font-weight:600;padding:2px 8px;border-radius:4px;background-color:#DCFCE7;color:#166534;margin-left:8px;}"
+    ".digilib-badge-nonrel{display:inline-block;font-size:0.78rem;font-weight:600;padding:2px 8px;border-radius:4px;background-color:#F3F4F6;color:#5E6A75;margin-left:8px;}"
+    "</style>"
 )
 
 st.title("Pencarian Buku Digital")
