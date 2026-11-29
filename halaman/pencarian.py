@@ -194,60 +194,42 @@ def _jalankan_pencarian(query, metode, top_k, dok_token, judul_token, indeks_boo
     }
 
 
+def _render_kartu_hasil(dok, doc_id, header_html, istilah_sorot, relevan_set):
+    sinopsis = _ekstrak_sinopsis(dok["title"], dok["content"])
+    cuplikan = _cuplikan_sorot(sinopsis, istilah_sorot)
+    badge_rel = ""
+    if relevan_set is not None:
+        if doc_id in relevan_set:
+            badge_rel = "<span class='digilib-badge-rel'>Relevan (qrels)</span>"
+        else:
+            badge_rel = "<span class='digilib-badge-nonrel'>Tidak relevan</span>"
+    penulis = dok["author"] or "-"
+    tahun = dok["year"] or "-"
+    kartu_html = "".join([
+        '<div class="digilib-card">',
+        f'<div>{header_html}{badge_rel}</div>',
+        f'<div class="digilib-title">{html.escape(dok["title"])}</div>',
+        '<div class="digilib-meta">',
+        f'Penulis: {html.escape(penulis)} | Tahun: {html.escape(tahun)} | Subkategori: {html.escape(dok["category"])}',
+        '</div>',
+        f'<div style="font-size:0.93rem;line-height:1.55;color:#1A202C;">{cuplikan}</div>',
+        '</div>',
+    ])
+    st.markdown(kartu_html, unsafe_allow_html=True)
+
+
 st.markdown(
-    """
-    <style>
-    .digilib-card {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E4DE;
-        border-radius: 6px;
-        padding: 16px 18px;
-        margin-bottom: 12px;
-    }
-    .digilib-title {
-        font-family: Georgia, serif;
-        font-size: 1.08rem;
-        font-weight: 700;
-        color: #1A202C;
-        margin: 4px 0 6px 0;
-    }
-    .digilib-meta {
-        font-size: 0.86rem;
-        color: #5E6A75;
-        margin-bottom: 8px;
-    }
-    .digilib-mono {
-        font-family: Consolas, monospace;
-        font-size: 0.85rem;
-    }
-    .digilib-score {
-        font-family: Consolas, monospace;
-        font-size: 0.84rem;
-        font-weight: 600;
-        color: #B45309;
-    }
-    .digilib-badge-rel {
-        display: inline-block;
-        font-size: 0.78rem;
-        font-weight: 600;
-        padding: 2px 8px;
-        border-radius: 4px;
-        background-color: #DCFCE7;
-        color: #166534;
-        margin-left: 8px;
-    }
-    .digilib-badge-nonrel {
-        display: inline-block;
-        font-size: 0.78rem;
-        font-weight: 600;
-        padding: 2px 8px;
-        border-radius: 4px;
-        background-color: #F3F4F6;
-        color: #5E6A75;
-        margin-left: 8px;
-    }
-    </style>
-    """,
+    "".join([
+        "<style>",
+        ".digilib-card{background-color:#FFFFFF;border:1px solid #E2E4DE;border-radius:6px;padding:16px 18px;margin-bottom:12px;}",
+        ".digilib-title{font-family:Georgia,serif;font-size:1.08rem;font-weight:700;color:#1A202C;margin:4px 0 6px 0;}",
+        ".digilib-meta{font-size:0.86rem;color:#5E6A75;margin-bottom:8px;}",
+        ".digilib-mono{font-family:Consolas,monospace;font-size:0.85rem;}",
+        ".digilib-score{font-family:Consolas,monospace;font-size:0.84rem;font-weight:600;color:#B45309;}",
+        ".digilib-badge-rel{display:inline-block;font-size:0.78rem;font-weight:600;padding:2px 8px;border-radius:4px;background-color:#DCFCE7;color:#166534;margin-left:8px;}",
+        ".digilib-badge-nonrel{display:inline-block;font-size:0.78rem;font-weight:600;padding:2px 8px;border-radius:4px;background-color:#F3F4F6;color:#5E6A75;margin-left:8px;}",
+        "</style>",
+    ]),
     unsafe_allow_html=True,
 )
 
@@ -365,35 +347,12 @@ if hasil["metode"] == "Boolean":
         tampil_ids = hasil["doc_ids"][:MAKS_BOOLEAN_TAMPIL]
         relevan_set = hasil.get("relevan_set")
         for doc_id in tampil_ids:
-            dok = dok_map[doc_id]
-            sinopsis = _ekstrak_sinopsis(dok["title"], dok["content"])
-            cuplikan = _cuplikan_sorot(sinopsis, istilah_sorot)
-            badge_rel = ""
-            if relevan_set is not None:
-                if doc_id in relevan_set:
-                    badge_rel = "<span class='digilib-badge-rel'>Relevan (qrels)</span>"
-                else:
-                    badge_rel = "<span class='digilib-badge-nonrel'>Tidak relevan</span>"
-            penulis = dok["author"] or "-"
-            tahun = dok["year"] or "-"
-            st.markdown(
-                f"""
-                <div class="digilib-card">
-                    <div>
-                        <span class="digilib-mono">{html.escape(doc_id)}</span>
-                        &nbsp;|&nbsp;
-                        <span class="digilib-score">Boolean: tanpa skor</span>
-                        {badge_rel}
-                    </div>
-                    <div class="digilib-title">{html.escape(dok["title"])}</div>
-                    <div class="digilib-meta">
-                        Penulis: {html.escape(penulis)} | Tahun: {html.escape(tahun)} | Subkategori: {html.escape(dok["category"])}
-                    </div>
-                    <div style="font-size:0.93rem;line-height:1.55;color:#1A202C;">{cuplikan}</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
+            header_html = (
+                f'<span class="digilib-mono">{html.escape(doc_id)}</span>'
+                ' &nbsp;|&nbsp; '
+                '<span class="digilib-score">Boolean: tanpa skor</span>'
             )
+            _render_kartu_hasil(dok_map[doc_id], doc_id, header_html, istilah_sorot, relevan_set)
 else:
     ranking = hasil["ranking"]
     st.subheader(f"Hasil VSM (Top-{hasil['top_k']}, {len(ranking)} dokumen ditampilkan)")
@@ -416,35 +375,12 @@ else:
         )
 
     for idx, (doc_id, skor) in enumerate(ranking, start=1):
-        dok = dok_map[doc_id]
-        sinopsis = _ekstrak_sinopsis(dok["title"], dok["content"])
-        cuplikan = _cuplikan_sorot(sinopsis, istilah_sorot)
-        badge_rel = ""
-        if relevan_set is not None:
-            if doc_id in relevan_set:
-                badge_rel = "<span class='digilib-badge-rel'>Relevan (qrels)</span>"
-            else:
-                badge_rel = "<span class='digilib-badge-nonrel'>Tidak relevan</span>"
-        penulis = dok["author"] or "-"
-        tahun = dok["year"] or "-"
-        st.markdown(
-            f"""
-            <div class="digilib-card">
-                <div>
-                    <span class="digilib-score">#{idx} &nbsp;|&nbsp; Cosine: {skor:.4f}</span>
-                    &nbsp;|&nbsp;
-                    <span class="digilib-mono">{html.escape(doc_id)}</span>
-                    {badge_rel}
-                </div>
-                <div class="digilib-title">{html.escape(dok["title"])}</div>
-                <div class="digilib-meta">
-                    Penulis: {html.escape(penulis)} | Tahun: {html.escape(tahun)} | Subkategori: {html.escape(dok["category"])}
-                </div>
-                <div style="font-size:0.93rem;line-height:1.55;color:#1A202C;">{cuplikan}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
+        header_html = (
+            f'<span class="digilib-score">#{idx} &nbsp;|&nbsp; Cosine: {skor:.4f}</span>'
+            ' &nbsp;|&nbsp; '
+            f'<span class="digilib-mono">{html.escape(doc_id)}</span>'
         )
+        _render_kartu_hasil(dok_map[doc_id], doc_id, header_html, istilah_sorot, relevan_set)
 
     if relevan_set is None:
         with st.expander("Mode Evaluasi Langsung (Hitung Precision@5)", expanded=False):
