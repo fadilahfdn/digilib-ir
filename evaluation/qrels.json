@@ -1,0 +1,188 @@
+[
+  {
+    "query_id": "Q01",
+    "query_text": "python",
+    "query_type": "satu_kata",
+    "boolean_query": "python",
+    "pool_doc_ids": [
+      "DOC001", "DOC002", "DOC003", "DOC004", "DOC005", "DOC006",
+      "DOC007", "DOC008", "DOC009", "DOC010", "DOC011", "DOC012",
+      "DOC014", "DOC015", "DOC016", "DOC017", "DOC018", "DOC020",
+      "DOC036", "DOC062", "DOC063", "DOC067", "DOC082", "DOC095"
+    ],
+    "relevant_doc_ids": [
+      "DOC001", "DOC002", "DOC003", "DOC004", "DOC005", "DOC006",
+      "DOC007", "DOC008", "DOC009", "DOC010", "DOC011", "DOC012",
+      "DOC014", "DOC015", "DOC016", "DOC017", "DOC018", "DOC020",
+      "DOC063", "DOC067"
+    ],
+    "criteria_version": "1.0",
+    "disagreement_count": 1
+  },
+  {
+    "query_id": "Q02",
+    "query_text": "sql",
+    "query_type": "satu_kata",
+    "boolean_query": "sql",
+    "pool_doc_ids": [
+      "DOC005", "DOC019", "DOC022", "DOC023", "DOC025", "DOC026",
+      "DOC030", "DOC032", "DOC034", "DOC036", "DOC037", "DOC038",
+      "DOC040", "DOC090", "DOC098", "DOC109"
+    ],
+    "relevant_doc_ids": [
+      "DOC022", "DOC023", "DOC025", "DOC026", "DOC030", "DOC032",
+      "DOC034", "DOC036", "DOC038", "DOC040"
+    ],
+    "criteria_version": "1.0",
+    "disagreement_count": 2
+  },
+  {
+    "query_id": "Q03",
+    "query_text": "database",
+    "query_type": "satu_kata",
+    "boolean_query": "database",
+    "pool_doc_ids": [
+      "DOC024", "DOC025", "DOC026", "DOC031", "DOC032", "DOC034",
+      "DOC035", "DOC037", "DOC038", "DOC039", "DOC040", "DOC053",
+      "DOC067", "DOC070", "DOC090", "DOC111"
+    ],
+    "relevant_doc_ids": [
+      "DOC024", "DOC025", "DOC026", "DOC031", "DOC032", "DOC034",
+      "DOC035", "DOC037", "DOC038", "DOC039", "DOC040"
+    ],
+    "criteria_version": "1.0",
+    "disagreement_count": 1
+  },
+  {
+    "query_id": "Q04",
+    "query_text": "jaringan komputer",
+    "query_type": "frasa_dua_kata",
+    "boolean_query": "jaringan AND komputer",
+    "pool_doc_ids": [
+      "DOC011", "DOC033", "DOC035", "DOC041", "DOC042", "DOC043",
+      "DOC044", "DOC045", "DOC046", "DOC047", "DOC048", "DOC049",
+      "DOC050", "DOC051", "DOC052", "DOC053", "DOC054", "DOC055",
+      "DOC056", "DOC057", "DOC058", "DOC059", "DOC060", "DOC063"
+    ],
+    "relevant_doc_ids": [
+      "DOC041", "DOC042", "DOC043", "DOC044", "DOC045", "DOC046",
+      "DOC047", "DOC048", "DOC049", "DOC050", "DOC051", "DOC052",
+      "DOC053", "DOC054", "DOC055", "DOC056", "DOC057", "DOC058",
+      "DOC059", "DOC060"
+    ],
+    "criteria_version": "1.0",
+    "disagreement_count": 0
+  },
+  {
+    "query_id": "Q05",
+    "query_text": "machine learning",
+    "query_type": "frasa_dua_kata",
+    "boolean_query": "machine AND learning",
+    "pool_doc_ids": [
+      "DOC003", "DOC006", "DOC010", "DOC017", "DOC052", "DOC061",
+      "DOC062", "DOC063", "DOC064", "DOC065", "DOC066", "DOC067",
+      "DOC069", "DOC070", "DOC071", "DOC075", "DOC076", "DOC077",
+      "DOC079", "DOC080", "DOC102", "DOC107", "DOC114"
+    ],
+    "relevant_doc_ids": [
+      "DOC006", "DOC017", "DOC061", "DOC062", "DOC063", "DOC064",
+      "DOC066", "DOC067", "DOC069", "DOC070", "DOC071", "DOC075",
+      "DOC077", "DOC080", "DOC102"
+    ],
+    "criteria_version": "1.0",
+    "disagreement_count": 2
+  },
+  {
+    "query_id": "Q06",
+    "query_text": "keamanan siber",
+    "query_type": "frasa_dua_kata",
+    "boolean_query": "keamanan AND siber",
+    "pool_doc_ids": [
+      "DOC009", "DOC034", "DOC038", "DOC046", "DOC052", "DOC056",
+      "DOC059", "DOC065", "DOC070", "DOC071", "DOC077", "DOC101",
+      "DOC102", "DOC103", "DOC104", "DOC105", "DOC106", "DOC107",
+      "DOC108", "DOC109", "DOC110", "DOC111", "DOC112", "DOC113",
+      "DOC119"
+    ],
+    "relevant_doc_ids": [
+      "DOC077", "DOC101", "DOC102", "DOC103", "DOC104", "DOC105",
+      "DOC106", "DOC107", "DOC108", "DOC109", "DOC110", "DOC111",
+      "DOC112"
+    ],
+    "criteria_version": "1.0",
+    "disagreement_count": 1
+  },
+  {
+    "query_id": "Q07",
+    "query_text": "perancangan sistem basis data",
+    "query_type": "topik_spesifik",
+    "boolean_query": "perancangan AND basis AND data",
+    "pool_doc_ids": [
+      "DOC017", "DOC021", "DOC022", "DOC023", "DOC024", "DOC025",
+      "DOC026", "DOC027", "DOC028", "DOC029", "DOC030", "DOC031",
+      "DOC032", "DOC033", "DOC034", "DOC035", "DOC036", "DOC039",
+      "DOC041", "DOC071", "DOC072", "DOC090", "DOC092"
+    ],
+    "relevant_doc_ids": [
+      "DOC023", "DOC027", "DOC029", "DOC030", "DOC031", "DOC032",
+      "DOC033", "DOC034", "DOC035", "DOC036"
+    ],
+    "criteria_version": "1.0",
+    "disagreement_count": 1
+  },
+  {
+    "query_id": "Q08",
+    "query_text": "pengujian perangkat lunak",
+    "query_type": "topik_spesifik",
+    "boolean_query": "pengujian AND perangkat AND lunak",
+    "pool_doc_ids": [
+      "DOC009", "DOC015", "DOC018", "DOC020", "DOC039", "DOC045",
+      "DOC053", "DOC081", "DOC082", "DOC083", "DOC084", "DOC085",
+      "DOC086", "DOC087", "DOC088", "DOC090", "DOC091", "DOC092",
+      "DOC094", "DOC095", "DOC097", "DOC098", "DOC110", "DOC120"
+    ],
+    "relevant_doc_ids": [
+      "DOC084", "DOC088", "DOC090", "DOC092", "DOC097", "DOC098"
+    ],
+    "criteria_version": "1.0",
+    "disagreement_count": 2
+  },
+  {
+    "query_id": "Q09",
+    "query_text": "keamanan jaringan komputer",
+    "query_type": "topik_spesifik",
+    "boolean_query": "keamanan AND jaringan",
+    "pool_doc_ids": [
+      "DOC035", "DOC040", "DOC041", "DOC042", "DOC043", "DOC045",
+      "DOC046", "DOC047", "DOC050", "DOC051", "DOC052", "DOC055",
+      "DOC057", "DOC058", "DOC059", "DOC060", "DOC064", "DOC077",
+      "DOC082", "DOC101", "DOC102", "DOC106", "DOC108", "DOC109",
+      "DOC110", "DOC116", "DOC119"
+    ],
+    "relevant_doc_ids": [
+      "DOC043", "DOC045", "DOC050", "DOC055", "DOC057", "DOC058",
+      "DOC059", "DOC060", "DOC101", "DOC102", "DOC106", "DOC108",
+      "DOC109", "DOC119"
+    ],
+    "criteria_version": "1.0",
+    "disagreement_count": 1
+  },
+  {
+    "query_id": "Q10",
+    "query_text": "algoritma pemrograman struktur data",
+    "query_type": "topik_spesifik",
+    "boolean_query": "algoritma AND pemrograman",
+    "pool_doc_ids": [
+      "DOC001", "DOC005", "DOC007", "DOC008", "DOC009", "DOC010",
+      "DOC012", "DOC017", "DOC021", "DOC023", "DOC026", "DOC029",
+      "DOC030", "DOC032", "DOC035", "DOC064", "DOC065", "DOC071",
+      "DOC094", "DOC108"
+    ],
+    "relevant_doc_ids": [
+      "DOC001", "DOC005", "DOC007", "DOC008", "DOC009", "DOC010",
+      "DOC012"
+    ],
+    "criteria_version": "1.0",
+    "disagreement_count": 1
+  }
+]

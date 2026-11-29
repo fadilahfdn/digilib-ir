@@ -7,5 +7,6 @@ menu = st.navigation([
     st.Page("halaman/inspeksi.py", title="Inspeksi Preprocessing"),
     st.Page("halaman/dataset.py", title="Dataset"),
     st.Page("halaman/evaluasi.py", title="Evaluasi"),
+    st.Page("halaman/audit.py", title="Audit Perhitungan"),
 ])
 menu.run()
